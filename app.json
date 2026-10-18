@@ -3,7 +3,7 @@
   "description": "Browser extension and shared RAG API with live news discovery, cited evidence, private history and 24 language options.",
   "stack": "heroku-24",
   "buildpacks": [{"url": "heroku/python"}],
-  "formation": {"web": {"quantity": 1, "size": "basic"}},
+  "formation": {"web": {"quantity": 1, "size": "eco"}},
   "addons": [{"plan": "heroku-postgresql:essential-0"}],
   "env": {
     "RECORD_ENV": {"value": "production"},

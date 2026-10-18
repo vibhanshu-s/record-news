@@ -7,6 +7,11 @@ dependency pins, an app manifest, tests, and extension packaging. Heroku resourc
 and external model/search usage are billed by their providers; this guide does
 not create resources until you run the provisioning commands.
 
+The lowest-cost configuration uses one Eco web dyno and Essential-0 Postgres
+(listed at US$5/month each). Eco requires an account subscription and sleeps
+after 30 minutes without traffic. Use Basic (listed at US$7/month) when you need
+the web process to stay awake. Check current Heroku pricing before provisioning.
+
 ## 1. Create the app
 
 Install the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli), log in,
@@ -101,7 +106,7 @@ Then deploy the current commit:
 heroku git:remote --app $RecordApp
 git push heroku HEAD:main
 heroku ps:scale web=1 --app $RecordApp
-heroku ps:type web=basic --app $RecordApp
+heroku ps:type web=eco --app $RecordApp
 heroku apps:info --app $RecordApp
 ```
 
