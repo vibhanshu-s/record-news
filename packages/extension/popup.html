@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record — News context</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="popup.html" dir="ltr">record<span aria-hidden="true">.</span></a>
+    <span class="edition">NEWS / CONTEXT</span>
+  </header>
+  <main>
+  <section class="compose-area">
+    <div class="intro">
+      <p class="eyebrow">READ BEFORE YOU SHARE</p>
+      <h1 id="headline">A little more context.</h1>
+      <p class="lede" id="lede">Find what sources actually say. Keep the evidence in view.</p>
+    </div>
+    <div class="language-row">
+      <label for="language" id="languageLabel">Language</label>
+      <select id="language" aria-describedby="languageNote"><option value="auto">Detect script / choose language</option></select>
+    </div>
+    <p class="hint" id="languageNote">Shared scripts can be ambiguous. Choose a language to override detection.</p>
+    <section class="workspace" aria-label="News text">
+      <div class="capture-actions">
+        <button id="selection" class="quiet" type="button">Use selection</button>
+        <button id="page" class="quiet" type="button">Use page text</button>
+      </div>
+      <label for="text" class="sr-only">News text to check</label>
+      <textarea id="text" dir="auto" maxlength="12000" rows="6" placeholder="Paste a claim, or bring in text from this page."></textarea>
+      <div class="input-meta"><span id="origin">No page content collected</span><span id="count">0 / 12,000</span></div>
+    </section>
+    <div class="submit-row">
+      <button type="button" class="primary" id="check">Check this text <span aria-hidden="true">↗</span></button>
+      <button type="button" class="quiet" id="clear">Clear</button>
+    </div>
+    <label class="search-toggle"><input id="useWeb" type="checkbox" checked> Search current news sources</label>
+    <p class="privacy">Reviewed text goes to your configured backend when you press check. Live search sends a redacted query to its search provider. Checks are kept in your private server history until deleted or expired.</p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" hidden aria-live="polite">
+      <div class="section-heading"><span class="eyebrow" id="evidenceLabel">Source excerpts</span><span id="sourceCount" class="mono"></span></div>
+      <p id="scope" class="scope"></p>
+      <div id="synthesis" class="synthesis" hidden></div>
+      <p id="retrievalState" class="hint"></p>
+      <div id="citations"></div>
+      <p id="verdict" class="verdict"></p>
+      <details id="claimDetails"><summary>What was considered</summary><ul id="claims"></ul></details>
+      <div class="result-actions"><button id="export" class="quiet" type="button">Export report</button><button id="deleteResult" class="quiet" type="button">Delete check</button></div>
+      <div id="followup" class="followup">
+        <label for="question" id="questionLabel">Ask about this news</label>
+        <div class="question-row"><input id="question" dir="auto" maxlength="4000" placeholder="What else do these sources say?"><button type="button" id="ask">Ask</button></div>
+        <div id="followupAnswer"></div>
+      </div>
+    </section>
+    <section class="history-section">
+      <div class="section-heading"><h2>Recent checks</h2><button id="refreshHistory" class="quiet" type="button">Refresh</button></div>
+      <p id="historyEmpty" class="hint">Your saved checks will appear here after connecting.</p><div id="history"></div>
+      <button id="eraseHistory" class="quiet" type="button">Delete all my history</button>
+    </section>
+    <details class="settings">
+      <summary>Connection &amp; sources <span id="connection" class="connection">Connecting…</span></summary>
+      <label for="api">Backend address</label>
+      <div class="question-row"><input id="api" type="url" value="http://127.0.0.1:8000" spellcheck="false"><button id="save" type="button">Save</button></div>
+      <label for="accessKey">Your access key</label>
+      <input id="accessKey" class="access-key" type="password" autocomplete="off" placeholder="Required for hosted deployments">
+      <p class="hint">Use your Heroku HTTPS address and personal access key. Permission is requested only for the host you choose. Provider keys belong on the server. Source quotations stay in their original language; an optional AI summary is labelled separately.</p>
+      <p class="hint" id="indexState"></p>
+    </details>
+  </main>
+  <footer><span>EVIDENCE, WITH LIMITS.</span><span class="mono">v1.0 / evidence first</span></footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "Record — multilingual news context",
+  "description": "Browser extension and shared RAG API with live news discovery, cited evidence, private history and 24 language options.",
+  "stack": "heroku-24",
+  "buildpacks": [{"url": "heroku/python"}],
+  "formation": {"web": {"quantity": 1, "size": "basic"}},
+  "addons": [{"plan": "heroku-postgresql:essential-0"}],
+  "env": {
+    "RECORD_ENV": {"value": "production"},
+    "RECORD_ADMIN_KEY": {"generator": "secret", "description": "Server administrator credential. Create a separate personal key for the extension."},
+    "RECORD_SEARCH_PROVIDER": {"value": "gdelt", "description": "gdelt needs no search key; brave is recommended when you provide BRAVE_SEARCH_API_KEY."},
+    "BRAVE_SEARCH_API_KEY": {"required": false},
+    "RECORD_LLM_PROVIDER": {"value": "none", "description": "Set compatible plus model/provider settings to enable AI synthesis. Exact source excerpts work without an LLM."},
+    "RECORD_LLM_API_KEY": {"required": false},
+    "RECORD_LLM_MODEL": {"required": false},
+    "RECORD_LLM_BASE_URL": {"value": "https://api.groq.com/openai/v1"},
+    "RECORD_PUBLIC_URL": {"required": false, "description": "Your complete HTTPS app URL, required for the hosted web interface."},
+    "RECORD_HISTORY_DAYS": {"value": "7"},
+    "RECORD_MAX_CONCURRENT_JOBS": {"value": "2"},
+    "RECORD_MAX_PENDING_JOBS": {"value": "20"},
+    "WEB_CONCURRENCY": {"value": "1"}
+  }
+}

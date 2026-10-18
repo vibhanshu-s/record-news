@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoOdomKPq9ddmwhGWbP8lXlG+IF8iV1x6N2x1WUyQ8SomYOl+cr+Z+h10mwsdFJqG8vmPEi+Bhbhqu1872qDZC57WuCkJVYscRGeBbq0JM8loKNgb3TDszVU8SKG5DVm9joPMmA1/tiUM3DEHAgaC5smaV9rsdY3tqkVi8Q/rwl6b0WcoAfGXiGosmiiedUZpkeMApQJeI3CHCGVpZAtuc1oFSzT3BkQCQNxCEgd8Xfn3cPP03CBvP7F450S7GLbQeAjeO5Kmvnoymz/+XqHlVLbzErovUpzXR4GKqP4P5nJR3oHq6N3oUp7II9LQxYAG9d2ys6K0diSDGBwLKeW9NQIDAQAB",
+  "name": "Record — Multilingual News Context",
+  "version": "1.0.0",
+  "description": "Check selected news text against cited sources. English, 22 Indian languages, and Hinglish.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "action": {"default_title": "Read the record", "default_popup": "popup.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*"}
+}

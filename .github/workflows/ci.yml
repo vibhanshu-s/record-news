@@ -1,0 +1,36 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: record_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13', cache: pip}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: packages/extension/package-lock.json}
+      - run: pip install -r requirements.txt && pip install -e '.[dev]'
+      - run: ruff check .
+      - run: pytest -q
+      - run: pytest -q tests/test_deployment.py
+        env:
+          TEST_POSTGRES_URL: postgresql://postgres:test-only@127.0.0.1:5432/record_test
+      - run: npm ci
+        working-directory: packages/extension
+      - run: npm test
+        working-directory: packages/extension
+      - run: npx playwright install --with-deps chromium
+        working-directory: packages/extension
+      - run: npm run test:browser
+        working-directory: packages/extension
+      - run: python scripts/build_extension.py && python scripts/package_release.py
+      - uses: actions/upload-artifact@v4
+        with: {name: record-release, path: dist/}

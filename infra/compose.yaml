@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      # Media ingest stays refused until a CSAM scanner is wired up.
+      SAFETY_ENFORCE: "false"
+      RAG_DB_PATH: /data/evidence.sqlite3
+      RECORD_DATA_DIR: /data
+      RECORD_SEARCH_PROVIDER: ${RECORD_SEARCH_PROVIDER:-gdelt}
+      RECORD_LLM_PROVIDER: ${RECORD_LLM_PROVIDER:-none}
+      RECORD_LLM_BASE_URL: ${RECORD_LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      RECORD_LLM_API_KEY: ${RECORD_LLM_API_KEY:-}
+      RECORD_LLM_MODEL: ${RECORD_LLM_MODEL:-}
+      RECORD_PUBLIC_URL: http://127.0.0.1:8000
+    volumes: ["evidence:/data"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  evidence:

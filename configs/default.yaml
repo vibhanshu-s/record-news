@@ -1,0 +1,68 @@
+# Runtime configuration. Every threshold here is a hypothesis to be fitted on
+# held-out data, not a constant. Values are starting points chosen to be
+# conservative (abstain more) rather than tuned.
+
+pipeline:
+  version: "1.0.0"
+  max_claims: 3
+  queries_per_claim: 2
+  check_worthiness_threshold: 0.35
+  # Gate B. Below this we still return context (Gate A) but do not spend on
+  # retrieval or a verdict.
+  verdict_gate_threshold: 0.45
+
+independence:
+  shingle_k: 5
+  near_duplicate_jaccard: 0.55
+  quote_min_tokens: 12
+  # Sublinear credit for within-cluster redundancy. 0.0 = strict collapse-to-one.
+  redundancy_alpha: 0.15
+  # A domain with no pre-claim coverage of the entity cannot contribute a full
+  # unit however well written it is.
+  no_prior_presence_cap: 0.35
+  unlocatable_primary_penalty: 0.5
+  coordination_min_clusters: 4
+  coordination_no_presence_fraction: 0.8
+
+aggregation:
+  # Asymmetric by design: a false SUPPORTED endorses a fabrication and is more
+  # weaponisable than a false REFUTED.
+  min_mass_for_refuted: 1.6
+  min_mass_for_supported: 1.8
+  min_mass_for_mixed: 2.0
+  max_degradation: 2
+  target_risk: 0.10
+  # 0.0 means "not calibrated yet" -> a conservative default is used and the
+  # fact is surfaced rather than hidden.
+  entropy_threshold: 0.0
+  temperature: 1.0
+
+admissibility:
+  # Leaderboard parity only. Restores the strict pre-claim rule so results are
+  # comparable with published AVerImaTeC systems. MUST be false in production:
+  # it empties the evidence set for any breaking story.
+  benchmark_mode: false
+  require_attested_date: false
+  derived_similarity_threshold: 0.72
+  backdate_tolerance_days: 30
+
+explanation:
+  max_drop_rate: 0.30
+  entailment_threshold: 0.55
+
+safety:
+  # Setting this true without a working CSAM scanner is the one change in this
+  # codebase that creates legal exposure. See docs/02-architecture-v2.md §7.
+  enforce: false
+  max_media_bytes: 20971520
+  media_retention_seconds: 3600
+
+evaluation:
+  ece_bins: 10
+  bootstrap_resamples: 10000
+  # Confirmatory family: H1/H2/H3 under Holm-Bonferroni.
+  confirmatory_alpha: 0.05
+  # Everything else is exploratory, under BH-FDR.
+  exploratory_fdr: 0.10
+  # Sized from power analysis, not from what public datasets happen to supply.
+  live_holdout_target_claims: 2000

@@ -1,0 +1,16 @@
+.venv/
+.claude/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+packages/extension/node_modules/
+packages/extension/tests/
+data/
+artifacts/
+tests/
+dist/
+.env
+.env.*
+.git/
+*.sqlite3
+*.sqlite3-*
